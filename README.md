@@ -14,6 +14,7 @@ Personal dotfiles for macOS and Linux.
 | `claude/settings.json` | Claude Code settings |
 | `claude/CLAUDE.md` | Claude Code instructions (Conventional Commits) |
 | `codex/config.toml` | Codex CLI approval and Auto-review settings |
+| `rex/init.lua` | Rex terminal: Cmd+K fuzzy tab switcher |
 | `t3code/themes/carbon.json` | Carbon theme for T3 Code (copy into T3 Code's `userdata/themes/`; symlinks are ignored) |
 
 ## Install

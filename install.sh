@@ -79,7 +79,6 @@ echo "Linking shared configs from $CONFIGS_DIR"
 link_config "$CONFIGS_DIR/nvim/init.lua" "$HOME/.config/nvim/init.lua"
 link_config "$CONFIGS_DIR/bat/config" "$HOME/.config/bat/config"
 link_config "$CONFIGS_DIR/git/.gitconfig" "$HOME/.config/git/config"
-link_config "$CONFIGS_DIR/rex/init.lua" "$HOME/.config/rex/init.lua"
 
 # Environment-specific overlays can own these entry points instead.
 if [ "$PERSONAL" -eq 1 ]; then

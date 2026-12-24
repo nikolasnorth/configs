@@ -17,12 +17,13 @@ Personal dotfiles for macOS and Linux.
 ```bash
 git clone https://github.com/nikolasnorth/configs.git ~/code/configs
 cd ~/code/configs
-./install.sh
+brew bundle       # install command-line tools
+./install.sh      # link configs
 ```
 
 The setup script only backs up conflicting files and creates configuration
-symlinks. It does not install applications, plugins, packages, or command-line
-dependencies.
+symlinks. Command-line tools come from the `Brewfile`, which needs
+[Homebrew](https://brew.sh).
 
 ## Key Bindings
 

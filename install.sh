@@ -53,4 +53,4 @@ link_config "$CONFIGS_DIR/zsh/.zshrc" "$HOME/.zshrc"
 link_config "$CONFIGS_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 link_config "$CONFIGS_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 
-echo "Done. Install applications and command-line dependencies separately."
+echo "Done. Run 'brew bundle' to install command-line tools."

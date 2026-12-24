@@ -178,8 +178,3 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 require("lualine").setup({
   options = { theme = "auto" }
 })
-
-local work_config = vim.fn.expand("~/.config/nvim/work.lua")
-if vim.fn.filereadable(work_config) == 1 then
-  dofile(work_config)
-end

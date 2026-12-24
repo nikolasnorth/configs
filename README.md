@@ -8,7 +8,7 @@ Personal dotfiles for macOS and Linux.
 |--------|-------------|
 | `zsh/.zshrc` | Zsh with fzf, eza, and zoxide |
 | `nvim/init.lua` | Neovim with treesitter, completion, and fuzzy finding (needs nvim 0.12+ and `tree-sitter-cli`) |
-| `git/.gitconfig` | Shared git settings |
+| `git/.gitconfig` | Git settings |
 | `claude/CLAUDE.md` | Claude Code instructions (Conventional Commits) |
 | `t3code/themes/carbon.json` | Carbon theme for T3 Code (copy into T3 Code's `userdata/themes/`; symlinks are ignored) |
 
@@ -17,16 +17,12 @@ Personal dotfiles for macOS and Linux.
 ```bash
 git clone https://github.com/nikolasnorth/configs.git ~/code/configs
 cd ~/code/configs
-./install.sh              # shared configuration
-./install.sh --personal   # shared plus personal configuration
+./install.sh
 ```
 
 The setup script only backs up conflicting files and creates configuration
 symlinks. It does not install applications, plugins, packages, or command-line
 dependencies.
-
-On a work machine, run `~/code/Nnorth/install.sh` afterward to add the private
-work overlay.
 
 ## Key Bindings
 

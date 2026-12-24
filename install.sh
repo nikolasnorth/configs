@@ -2,34 +2,6 @@
 
 set -euo pipefail
 
-usage() {
-    echo "Usage: ./install.sh [--personal]"
-    echo "  no argument  Link shared configuration"
-    echo "  --personal   Also link personal shell and Claude configuration"
-}
-
-PERSONAL=0
-case "$#" in
-    0) ;;
-    1)
-        case "$1" in
-            --personal) PERSONAL=1 ;;
-            -h|--help)
-                usage
-                exit 0
-                ;;
-            *)
-                usage >&2
-                exit 1
-                ;;
-        esac
-        ;;
-    *)
-        usage >&2
-        exit 1
-        ;;
-esac
-
 CONFIGS_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 next_backup_path() {
@@ -73,16 +45,12 @@ link_config() {
     echo "Linked: $target -> $source"
 }
 
-echo "Linking shared configs from $CONFIGS_DIR"
+echo "Linking configs from $CONFIGS_DIR"
 
 link_config "$CONFIGS_DIR/nvim/init.lua" "$HOME/.config/nvim/init.lua"
 link_config "$CONFIGS_DIR/git/.gitconfig" "$HOME/.config/git/config"
-
-# Environment-specific overlays can own these entry points instead.
-if [ "$PERSONAL" -eq 1 ]; then
-    link_config "$CONFIGS_DIR/zsh/.zshrc" "$HOME/.zshrc"
-    link_config "$CONFIGS_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-    link_config "$CONFIGS_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
-fi
+link_config "$CONFIGS_DIR/zsh/.zshrc" "$HOME/.zshrc"
+link_config "$CONFIGS_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+link_config "$CONFIGS_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 
 echo "Done. Install applications and command-line dependencies separately."

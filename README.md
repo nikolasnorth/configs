@@ -7,7 +7,7 @@ Personal dotfiles for macOS and Linux.
 | Config | Description |
 |--------|-------------|
 | `zsh/.zshrc` | Zsh with fzf, eza, and zoxide |
-| `nvim/init.lua` | Neovim with treesitter, LSP, completion, and fuzzy finding (needs nvim 0.12+ and `tree-sitter-cli`) |
+| `nvim/init.lua` | Neovim with treesitter, completion, and fuzzy finding (needs nvim 0.12+ and `tree-sitter-cli`) |
 | `git/.gitconfig` | Shared git settings |
 | `claude/CLAUDE.md` | Claude Code instructions (Conventional Commits) |
 | `t3code/themes/carbon.json` | Carbon theme for T3 Code (copy into T3 Code's `userdata/themes/`; symlinks are ignored) |
@@ -47,10 +47,8 @@ work overlay.
 | gitsigns.nvim | Git gutter signs, blame |
 | fzf-lua | Fuzzy finder |
 | which-key.nvim | Shows leader keybindings |
-| Comment.nvim | Toggle comments (`gcc`) |
 | nvim-autopairs | Auto-close brackets, quotes |
 | lualine.nvim | Status line |
-| nvim-lspconfig / nvim-jdtls | Language server support |
 | blink.cmp | Completion |
 | render-markdown.nvim | Markdown rendering |
 | catppuccin | Theme |

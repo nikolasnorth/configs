@@ -47,13 +47,6 @@ require("lazy").setup({
   { "nvim-lualine/lualine.nvim" },  -- status line
   { "catppuccin/nvim", name = "catppuccin" },
   {
-    "numToStr/Comment.nvim",
-    lazy = false,
-    config = function()
-      require("Comment").setup()
-    end,
-  },
-  {
     "windwp/nvim-autopairs",
     lazy = false,
     config = function()
@@ -82,8 +75,6 @@ require("lazy").setup({
       { "<leader>fr", "<cmd>FzfLua oldfiles<cr>", desc = "Recent files" },
     },
   },
-  { "neovim/nvim-lspconfig" },
-  { "mfussenegger/nvim-jdtls", ft = "java" },  -- config lives in ftplugin/java.lua
   {
     "saghen/blink.cmp",
     version = "1.*",  -- pin to release so the prebuilt fuzzy-matcher binary is used
@@ -132,9 +123,6 @@ end
 -- Use system clipboard
 vim.opt.clipboard = "unnamedplus"
 
--- Enable syntax highlighting
-vim.cmd("syntax enable")
-
 -- Tabs & spaces
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 4
@@ -153,24 +141,19 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.opt.scrolloff = 8
 
 -- Word-aware line wrapping; preserve indent on wrapped lines
-vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakindent = true
-vim.opt.sidescroll = 1
-vim.opt.sidescrolloff = 8
 
 -- Persistent undo (survives closing file)
 vim.opt.undofile = true
 
 -- Auto-reload files changed outside of nvim
-vim.opt.autoread = true
 vim.opt.updatetime = 250
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
   command = "checktime",
 })
 
 -- Catppuccin Mocha theme
-vim.opt.background = "dark"
 vim.opt.termguicolors = true
 vim.cmd("colorscheme catppuccin-mocha")
 
@@ -195,41 +178,6 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 require("lualine").setup({
   options = { theme = "auto" }
 })
-
--- ========================= LSP =========================
-
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(args)
-    local buf = args.buf
-    local map = function(lhs, rhs, desc)
-      vim.keymap.set("n", lhs, rhs, { buffer = buf, desc = desc })
-    end
-    map("gd", vim.lsp.buf.definition, "Goto definition")
-    map("gD", vim.lsp.buf.declaration, "Goto declaration")
-    map("gri", vim.lsp.buf.implementation, "Goto implementation")
-    map("grr", "<cmd>FzfLua lsp_references<cr>", "References")
-    map("grn", vim.lsp.buf.rename, "Rename symbol")
-    map("gra", vim.lsp.buf.code_action, "Code action")
-    map("<leader>fs", "<cmd>FzfLua lsp_document_symbols<cr>", "Document symbols")
-    map("<leader>fS", "<cmd>FzfLua lsp_live_workspace_symbols<cr>", "Workspace symbols")
-    map("<leader>e", vim.diagnostic.open_float, "Show diagnostic")
-  end,
-})
-
-vim.diagnostic.config({
-  virtual_text = true,
-  severity_sort = true,
-})
-
--- Non-Java servers (jdtls is handled by nvim-jdtls in ftplugin/java.lua).
--- Each is enabled only if its binary is installed.
-local servers = { "lua_ls", "pyright", "bashls" }
-local server_bins = { lua_ls = "lua-language-server", pyright = "pyright-langserver", bashls = "bash-language-server" }
-for _, server in ipairs(servers) do
-  if vim.fn.executable(server_bins[server]) == 1 then
-    vim.lsp.enable(server)
-  end
-end
 
 local work_config = vim.fn.expand("~/.config/nvim/work.lua")
 if vim.fn.filereadable(work_config) == 1 then

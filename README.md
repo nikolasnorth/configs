@@ -8,7 +8,6 @@ Personal dotfiles for macOS and Linux.
 |--------|-------------|
 | `zsh/.zshrc` | Zsh with fzf, eza, and zoxide |
 | `nvim/init.lua` | Neovim with treesitter, LSP, completion, and fuzzy finding (needs nvim 0.12+ and `tree-sitter-cli`) |
-| `bat/config` | bat with gruvbox theme |
 | `git/.gitconfig` | Shared git settings |
 | `claude/settings.json` | Claude Code settings |
 | `claude/CLAUDE.md` | Claude Code instructions (Conventional Commits) |
@@ -61,4 +60,3 @@ work overlay.
 ## Theme
 
 - Neovim: Catppuccin Mocha
-- bat: Gruvbox Dark

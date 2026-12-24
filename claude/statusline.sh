@@ -23,8 +23,8 @@ else
 fi
 
 SEP="${DIM}·${RESET}"
-printf "%s %s %s %s %s%s%%%s %s %s\n" \
+printf "%s %s %s%s%%%s %s %s %s %s\n" \
   "${COPPER}${MODEL}${RESET}" "$SEP" \
-  "$EFFORT" "$SEP" \
   "$PCT_COLOR" "$PCT" "$RESET" "$SEP" \
+  "$EFFORT" "$SEP" \
   "$SESSION"

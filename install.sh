@@ -31,7 +31,6 @@ case "$#" in
 esac
 
 CONFIGS_DIR="$(cd "$(dirname "$0")" && pwd)"
-OS="$(uname -s)"
 
 next_backup_path() {
     local target="$1"
@@ -86,10 +85,6 @@ if [ "$PERSONAL" -eq 1 ]; then
     link_config "$CONFIGS_DIR/claude/settings.json" "$HOME/.claude/settings.json"
     link_config "$CONFIGS_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
     link_config "$CONFIGS_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
-fi
-
-if [ "$OS" = "Darwin" ]; then
-    link_config "$CONFIGS_DIR/ghostty/config" "$HOME/.config/ghostty/config"
 fi
 
 echo "Done. Install applications and command-line dependencies separately."

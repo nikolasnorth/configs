@@ -26,7 +26,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-autoload -Uz compinit && compinit
+autoload -Uz compinit && compinit -i
 
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[fzf] )) && eval "$(fzf --zsh)"

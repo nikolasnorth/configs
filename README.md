@@ -9,7 +9,6 @@ Personal dotfiles for macOS and Linux.
 | `zsh/.zshrc` | Zsh with fzf, eza, and zoxide |
 | `nvim/init.lua` | Neovim with treesitter, LSP, completion, and fuzzy finding (needs nvim 0.12+ and `tree-sitter-cli`) |
 | `git/.gitconfig` | Shared git settings |
-| `claude/settings.json` | Claude Code settings |
 | `claude/CLAUDE.md` | Claude Code instructions (Conventional Commits) |
 | `codex/config.toml` | Codex CLI approval and Auto-review settings |
 | `t3code/themes/carbon.json` | Carbon theme for T3 Code (copy into T3 Code's `userdata/themes/`; symlinks are ignored) |

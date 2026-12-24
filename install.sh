@@ -81,7 +81,6 @@ link_config "$CONFIGS_DIR/git/.gitconfig" "$HOME/.config/git/config"
 # Environment-specific overlays can own these entry points instead.
 if [ "$PERSONAL" -eq 1 ]; then
     link_config "$CONFIGS_DIR/zsh/.zshrc" "$HOME/.zshrc"
-    link_config "$CONFIGS_DIR/claude/settings.json" "$HOME/.claude/settings.json"
     link_config "$CONFIGS_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
     link_config "$CONFIGS_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 fi
